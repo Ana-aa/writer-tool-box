@@ -15,8 +15,6 @@ export const Default: Story = {
   args: {
     label: 'Mensagem',
     placeholder: 'Digite sua mensagem',
-    inputId: 'storybook-message',
-    maxlength: 280,
   },
 };
 
@@ -24,8 +22,6 @@ export const Filled: Story = {
   args: {
     label: 'Mensagem',
     placeholder: 'Digite sua mensagem',
-    inputId: 'storybook-message-filled',
     value: 'Mensagem preenchida',
-    maxlength: 280,
   },
 };

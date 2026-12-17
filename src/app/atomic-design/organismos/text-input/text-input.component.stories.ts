@@ -16,7 +16,6 @@ export const Empty: Story = {
     label: 'Texto',
     placeholder: 'Escreva algo',
     limit: 280,
-    maxlength: 280,
     value: '',
   },
 };
@@ -26,7 +25,6 @@ export const Filled: Story = {
     label: 'Texto',
     placeholder: 'Escreva algo',
     limit: 280,
-    maxlength: 280,
     value: 'Texto de exemplo para o organismo completo.',
   },
 };

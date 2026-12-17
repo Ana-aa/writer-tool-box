@@ -1,112 +1,111 @@
-<div class="push-preview-container">
-    <h2>Preview de push</h2>
-    <div class="push-preview-container__input-device">
-        
-        @for (push of push; track $index) {
-            <div class="push-preview-container__input-text">
-                <div class="push-preview-container__input-title">
-                    <app-text-input 
-                        [label]="'Título'"
-                        [placeholder]="' Digite ou cole o título aqui'"
-                        [maxlength]="30"
-                        [(value)]="push.title"
-                        [limit]="limitTitle"
-                        (valueChange)="onTitleChange($event, $index)"
-                    />
+<section class="push-page">
+  <div class="push-page__header">
+    <h1 class="push-page__title">Preview de push</h1>
+    <p class="push-page__subtitle">
+      Visualize como título e mensagem aparecem na tela de bloqueio.
+    </p>
+  </div>
 
-                    <app-configuration-count (limitChange)="onTitleLimitChange($event)" />
-                    
-                </div>
+  <div class="tool-workspace push-page__workspace">
+    <!-- formulário -->
+    <div class="push-page__editor-column">
+      <div class="tool-editor-card">
+        <app-text-input
+          [label]="'Título'"
+          [placeholder]="'Ex: Seu pedido saiu para entrega'"
+          [(value)]="title"
+          [(limit)]="limitTitle"
+        />
 
-                <div class="push-preview-container__input-body">
-                    <app-text-input 
-                        [label]="'Mensagem'"
-                        [placeholder]="'Digite ou cole a mensagem aqui'"
-                        [maxlength]="94"
-                        [(value)]="push.body"
-                        [limit]="limitBody"
-                        (valueChange)="onBodyChange($event, $index)"
-                        
-                    />
+        <app-text-input
+          [label]="'Mensagem'"
+          [placeholder]="'Ex: Acompanhe em tempo real pelo aplicativo.'"
+          [(value)]="body"
+          [(limit)]="limitBody"
+        />
 
-                    <app-configuration-count (limitChange)="onBodyLimitChange($event)" />
-    
-                </div>
-
-                <app-button-clear
-                    [label]="'Limpar'"
-                    (click)="clearPush($index)"
-                />
-            </div> 
+        @if (showWarning()) {
+          <div class="preview-tip" role="note">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <span>
+              Notificações recolhidas costumam truncar textos longos. Clique na seta do card para visualizar expandido.
+            </span>
+          </div>
         }
-    
-        <!-- Conteúdo do push -->            
-        <app-device-preview>
-            
-                @for (push of push; track $index) {
-                    <div class="push-container">
-                        <div 
-                            class="push-container__container-closed"
-                            [ngClass]="'push-container__container-closed--' + getRotateArrow()"
-                        >
-                            <div class="push-container__closed-top">
-                                <div class="push-container__title-icon">
-                                    <div class="push-container__logo">
-                                        <img
-                                            class="push-container__element-icon"
-                                            src="../../assets/img/cursor-wtb.png" 
-                                            alt="Ícone cursor Writer Tool Box"
-                                        >
-                                    </div>
-                                
-                                    <div class="push-container__name">
-                                        Writer toolbox
-                                    </div>
 
-                                    <div class="push-container__now-device">
-                                        <span class="push-container__now">
-                                            • now
-                                        </span>
-                                    </div>
+        <div class="push-page__actions">
+          <app-button-clear [label]="'Limpar'" (click)="clearPush()" />
 
-                                    <div id="arrow" class="push-container__arrow">
-                                        <img 
-                                            src="../../assets/img/down-arrow.png" 
-                                            alt="Ícone de seta"
-                                            class="push-container__arrow-icon"
-                                            (click)="alternStateExpanded()"
-                                            [ngClass]="'push-container__arrow-icon--' + getRotateArrow()"
-                                        >
-                                    </div>                                    
-                                </div>
-                            </div>
+          <button
+            type="button"
+            class="btn btn-primary"
+            [disabled]="!title() && !body()"
+            (click)="copyPush()"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>{{ copied() ? 'Copiado!' : 'Copiar texto' }}</span>
+          </button>
+        </div>
+      </div>
+    </div>
 
-                            <div class="push-container__title-device">
-                                <span class="push-container__title">
-                                    {{ getPreviewText(push.title) ||'Título do push' }}
-                                </span>
-                            </div>
+    <!-- tela de bloqueio -->
+    <div class="tool-preview-column">
+      <app-device-preview label="Visualização mobile" theme="push">
+        <div class="lockscreen">
+          <div class="lockscreen__clock" aria-hidden="true">
+            <span class="lockscreen__time">09:41</span>
+            <span class="lockscreen__date">Quarta-feira, 16 de dezembro</span>
+          </div>
 
-                            <div class="push-container__body">
-                                <div class="push-container__text-device">
-                                    <span class="push-container__text">
-                                        {{ getPreviewBody(push.body) ||'A mensagem do push aparecerá aqui.' }} 
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                    
-                        @if (isExpanded) {
-                            <div class="push-container__container-expanded">
-                                <img 
-                                    src="/assets/img/kt-wpp.png" 
-                                    alt="Exemplo de imagem para push" 
-                                    class="push-container__image"
-                                >
-                            </div>
-                        }
-                    </div>
-                }
-            </app-device-preview>
-    </div>    
-</div>
+          <div class="push-card" [class.push-card--expanded]="isExpanded()">
+            <div class="push-card__top">
+              <div class="push-card__meta">
+                <span class="push-card__app-icon" aria-hidden="true">WT</span>
+                <span class="push-card__app-name">Writer Toolbox · agora</span>
+              </div>
+
+              <button
+                type="button"
+                class="push-card__toggle"
+                (click)="toggleExpanded()"
+                [attr.aria-expanded]="isExpanded()"
+                [attr.aria-label]="isExpanded() ? 'Recolher notificação' : 'Expandir notificação'"
+              >
+                <svg
+                  class="push-card__chevron"
+                  [class.push-card__chevron--open]="isExpanded()"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+            </div>
+
+            <p class="push-card__title">{{ previewTitle() }}</p>
+            <p class="push-card__body">{{ previewBody() }}</p>
+          </div>
+
+          <p class="lockscreen__hint">
+            Notificações recolhidas exibem 1 linha de título e até 2 linhas de mensagem antes de truncar (...).
+          </p>
+        </div>
+      </app-device-preview>
+    </div>
+  </div>
+</section>

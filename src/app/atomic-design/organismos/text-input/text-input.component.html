@@ -1,14 +1,45 @@
-<app-label-input
-  [label]="label"
-  [placeholder]="placeholder"
-  [maxlength]="maxlength"
-  [value]="value"
-  (valueChange)="onValueChange($event)"
-/>
+<div class="field-group">
+  @if (showInput()) {
+    <app-label-input
+      [label]="label()"
+      [placeholder]="placeholder()"
+      [(value)]="value"
+    />
+  }
 
-<app-result-char
-  [value]="value"
-  [limit]="limit"
-/>
+  @if (showResult() || showLimitControl()) {
+    <div class="field-group__footer">
+      @if (showResult()) {
+        <app-result-char [value]="value()" [limit]="limit()" />
+      }
 
-
+      @if (showLimitControl()) {
+        <label class="field-group__limit-control">
+          <span>Limite:</span>
+          <input
+            type="number"
+            min="1"
+            class="field-group__limit-input"
+            [value]="limit()"
+            (input)="onLimitChange($event)"
+            [attr.aria-label]="'Limite de caracteres para ' + (label() || 'o texto')"
+          />
+          <svg
+            class="field-group__limit-icon"
+            width="12"
+            height="12"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+          </svg>
+        </label>
+      }
+    </div>
+  }
+</div>

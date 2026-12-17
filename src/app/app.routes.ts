@@ -7,29 +7,33 @@ import { ConfigurationCountComponent } from './configuration/configuration-count
 import { HomeComponent } from './home/home.component';
 
 export const routes: Routes = [
-    {
-        path: '',
-        component: HomeComponent,
-        pathMatch: 'full'
-    },
-    { 
-        path: 'count-caracter', 
-        component: CountCaracterComponent 
-    },
-    { 
-        path: 'push-preview', 
-        component: PushPreview
-    },
-    { 
-        path: 'email-preview', 
-        component: EmailPreview
-    },
-    { 
-        path: 'whatsapp-preview', 
-        component: WhatsappPreviewComponent 
-    },
-    {
-        path: 'configuration', 
-        component: ConfigurationCountComponent 
-    }
-]; 
+  {
+    path: '',
+    redirectTo: 'count-caracter',
+    pathMatch: 'full',
+  },
+  {
+    path: 'count-caracter',
+    component: CountCaracterComponent,
+  },
+  {
+    path: 'push-preview',
+    component: PushPreview,
+  },
+  {
+    path: 'email-preview',
+    component: EmailPreview,
+  },
+  {
+    path: 'whatsapp-preview',
+    component: WhatsappPreviewComponent,
+  },
+  {
+    path: 'configuration',
+    component: ConfigurationCountComponent,
+  },
+  {
+    path: '**',
+    redirectTo: 'count-caracter',
+  },
+];

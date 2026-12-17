@@ -1,4 +1,7 @@
-import { Component, Input } from '@angular/core';
+import { Component, input, signal } from '@angular/core';
+
+export type ViewportSize = '375' | '320'
+export type FrameApp = 'push' | 'email' | 'whatsapp';
 
 @Component({
   selector: 'app-device-preview',
@@ -7,5 +10,11 @@ import { Component, Input } from '@angular/core';
   styleUrl: './device-frame.component.scss',
 })
 export class DevicePreview {
-  @Input() width: string = '470px';
+  public readonly label = input<string>('Visualização mobile');
+  public readonly app = input<FrameApp>('push');
+  public readonly viewport = signal<ViewportSize>('375');
+
+  protected setViewport(size: ViewportSize): void {
+    this.viewport.set(size);
+  }
 }

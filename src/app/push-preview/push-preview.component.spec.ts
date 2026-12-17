@@ -28,7 +28,9 @@ describe('PushPreview', () => {
     bodyTextarea.dispatchEvent(new Event('input'));
     fixture.detectChanges();
 
-    const previewText = fixture.nativeElement.querySelector('.push-container__text')?.textContent?.trim();
+    const previewText = fixture.nativeElement
+      .querySelector('.push-container__text')
+      ?.textContent?.trim();
     expect(previewText).toContain('Mensagem de teste do body');
   });
 });

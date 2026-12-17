@@ -1,19 +1,23 @@
 @use '../../../../styles/variables' as *;
 
 .btn-primary-purple {
-    font-family: 'Inter', sans-serif;
-    font-size: 12px;
-    cursor: pointer;
-    padding: 10px;
-    background-color: $light-btn-primary;
-    color: $light-primary;
-    border: none;
-    border-radius: $border-radius;
-    text-decoration: none;
-    margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: $light-text-secondary;
+  background-color: $light-surface;
+  border: 1px solid $border-standard;
+  border-radius: $border-radius;
+  cursor: pointer;
+  transition: all 0.15s ease;
 
-    &:hover {
-        color: #dad9d9;
-        background-color: $light-btn-primary-hover;
-    }
+  &:hover {
+    background-color: $light-subtle;
+    color: $light-text;
+    border-color: $border-hover;
+  }
 }

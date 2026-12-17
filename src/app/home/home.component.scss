@@ -1,54 +1,53 @@
 .home {
-    padding: 48px;
-    color: #8B5CF6;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 20px;
+  padding: 20px 30px 10px;
+  color: #8b5cf6;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
 
-    &__cards-container {
-        display: flex;
-        flex-direction: row;
-        width: 100%;
-        align-items: flex-start;
-        gap: 20px;
+.home__header {
+  padding: 0 30px;
+}
 
-        a {
-            text-decoration: none;
-        }
-    }
+.home__container {
+  display: flex;
+  flex-direction: column;
+  max-width: 1024px;
+  width: 100%;
 }
 
 .card {
-    width: 20rem;
-    height: 21rem;
-    padding: 10px;
-    box-shadow: 0 4px 10px rgba(139,92,246,0.12);
+  width: 15rem;
+  height: 15rem;
+  padding: 10px;
+  box-shadow: 0 4px 10px rgba(139, 92, 246, 0.12);
 
-    &:hover {
-        transform: translateY(-20px);
-        box-shadow: 0 0 30px rgba(139,92,246,0.25);
-    }
+  &:hover {
+    transform: translateY(-20px);
+    box-shadow: 0 0 30px rgba(139, 92, 246, 0.25);
+  }
 }
 
 .card-body {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 10px;
-    padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px;
 }
 
 .card-title {
-    font-size: 1.5rem;
-    font-weight: 650;
-    color: #9061F9;
-    margin-bottom: 0.8rem;
+  font-size: 1rem;
+  font-weight: 650;
+  color: #9061f9;
+  margin-bottom: 0.8rem;
 }
 
 .card-text {
-    font-size: 1rem;
-    color: #6B7280;
-    margin-bottom: 1rem;
+  font-size: 0.6rem;
+  color: #6b7280;
+  margin-bottom: 1rem;
 }

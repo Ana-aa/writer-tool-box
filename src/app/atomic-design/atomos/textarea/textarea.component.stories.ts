@@ -14,7 +14,6 @@ type Story = StoryObj<TextareaComponent>;
 export const Empty: Story = {
   args: {
     placeholder: 'Digite seu texto',
-    maxlength: 280,
     value: '',
   },
 };
@@ -22,7 +21,6 @@ export const Empty: Story = {
 export const Filled: Story = {
   args: {
     placeholder: 'Digite seu texto',
-    maxlength: 280,
     value: 'Um texto de exemplo para visualizar o componente.',
   },
 };

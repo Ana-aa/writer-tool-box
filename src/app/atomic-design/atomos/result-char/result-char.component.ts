@@ -1,25 +1,31 @@
-import { NgClass } from '@angular/common';
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, computed, input, signal } from '@angular/core';
 
+export type CharStatus = 'ok' | 'warning' | 'danger';
 @Component({
   selector: 'app-result-char',
-  imports: [
-    NgClass
-],
+  imports: [],
   templateUrl: './result-char.component.html',
   styleUrl: './result-char.component.scss',
 })
 export class ResultCharComponent {
-  @Input() limit = 0;
-  @Input() value = '';
+  public readonly limit = input(0, {
+    transform: (value: number) => Math.max(0, value),
+  });
+  public readonly value = input<string>('');
 
-  get charCount(): number {
-    return this.value?.length ?? 0;
-  }  
+  public readonly suffix = input<string>('');
 
-  getStatus(count: number, limit: number): string {
-    if (count >= limit) return 'danger';
-    if (count >= limit * 0.8) return 'warning';
+  public readonly showLimitCaracter = input<boolean>(true);
+  public readonly showCaracter = input<boolean>(false);
+
+  protected readonly charCount = computed(() => this.value().length);
+
+  protected readonly status = computed<CharStatus>(() => {
+    const limit = this.limit();
+
+    if (limit === 0) return 'ok';
+    if (this.charCount() > limit) return 'danger';
+    if (this.charCount() >= limit * 0.8) return 'warning';
     return 'ok';
-  }
+  });
 }

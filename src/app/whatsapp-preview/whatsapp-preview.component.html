@@ -1,133 +1,182 @@
-<div class="wpp-container">
-    <div class="wpp-container__textarea">
-        <h2>Preview de WhatsApp</h2>
+<section class="wpp-page">
+  <div class="wpp-page__header">
+    <h1 class="wpp-page__title">Preview de WhatsApp</h1>
+    <p class="wpp-page__subtitle">
+      Visualize como sua mensagem e botões de ação aparecem na conversa.
+    </p>
+  </div>
 
-        @for (whatsapp of whatsapp; track $index) {
-            <div class="wpp-container__inputMessage">
-                <app-text-input 
-                    [label]="'Mensagem'"
-                    [placeholder]="'Digite ou cole a mensagem aqui'"
-                    [maxlength]="limitMessage"
-                    [(value)]="whatsapp.message"
-                    [limit]="limitMessage"
-                    (valueChange)="onMessageChange($event, $index)"
-                />
+  <div class="tool-workspace wpp-page__workspace">
+    <!-- formulário -->
+    <div class="wpp-page__editor-column">
+      <div class="tool-editor-card">
+        <app-text-input
+          [label]="'Mensagem'"
+          [placeholder]="'Digite ou cole a mensagem aqui'"
+          [(value)]="message"
+          [(limit)]="limitMessage"
+        />
 
-                @if (shouldShowWarningMessage($index)) {
-                    <div class="preview-tip">
-                        <span class="preview-tip__text">
-                            <img 
-                                src="../../assets/img/atencao.png" 
-                                alt="Ícone de atenção" 
-                                class="preview-tip__icon"
-                            >
-                            <p 
-                                class="preview-tip__paragrafh"
-                                [innerHTML]="whatsappWarning"
-                            >
-                            </p>
-                        </span>
-                    </div>
-                } 
-                
-                <app-configuration-count (limitChange)="onMessageLimitChange($event)" />
-            </div>
-
-            <div class="wpp-container__buttons">
-                <div class="wpp-container__button">
-                    <app-text-input 
-                        [label]="'1º botão'"
-                        [placeholder]="'Digite ou cole o texto do botão aqui'"
-                        [maxlength]="20"
-                        [(value)]="whatsapp.button"
-                        [limit]="limitButton"
-                        (valueChange)="onButtonChange($event, $index)"
-                    />
-
-                    <app-configuration-count (limitChange)="onButtonLimitChange($event)" />
-                </div>
-
-                <div class="wpp-container__buttonTwo">
-                    <app-text-input 
-                        [label]="'2º botão'"
-                        [placeholder]="'Digite ou cole o texto do botão aqui'"
-                        [maxlength]="20"
-                        [(value)]="whatsapp.buttonTwo"
-                        [limit]="limitButtonTwo"
-                        (valueChange)="onButtonTwoChange($event, $index)"
-                    />
-
-                    <app-configuration-count (limitChange)="onButtonTwoLimitChange($event)" />
-                </div>
-            </div>
+        @if (showReadMore()) {
+          <div class="preview-tip" role="note">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <span>
+              O WhatsApp pode exibir "Ler mais" em mensagens longas. Este preview utiliza 350
+              caracteres como referência.
+            </span>
+          </div>
         }
 
-        <app-button-clear
-            [label]="'Limpar'"
-            (click)="clearWpp()"
+        <app-text-input
+          [label]="'1º botão'"
+          [placeholder]="'Ex: Saiba mais'"
+          [(value)]="primaryButton"
+          [(limit)]="limitButtonOne"
         />
+
+        <app-text-input
+          [label]="'2º botão'"
+          [placeholder]="'Ex: Agora não'"
+          [(value)]="secondaryButton"
+          [(limit)]="limitButtonTwo"
+        />
+
+        <div class="wpp-page__actions">
+          <app-button-clear [label]="'Limpar'" (click)="clearWpp()" />
+
+          <button
+            type="button"
+            class="btn btn-primary"
+            [disabled]="!message()"
+            (click)="copyMessage()"
+          >
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>{{ copied() ? 'Copiado!' : 'Copiar mensagem' }}</span>
+          </button>
+        </div>
+      </div>
     </div>
 
-    <app-device-preview [width]="'630px'">
-        <ng-content>
-            <div class="wpp-container__preview-wpp">
-                <div class="wpp-container__background-wpp"></div>
-                <div class="wpp-container__box-enterprise">
-                    <div class="wpp-container__box-top-wpp">
-                        <div class="wpp-container__elements">
-                            <img src="../../assets/img/back.png" alt="Seta para voltar" class="wpp-container__icon-back">
-                        
-                            <div class="wpp-container__logo-icon">
-                                <img 
-                                    src="../../assets/img/logo-writer-toolbox.svg" 
-                                    alt="Logo Writer Tool Box"
-                                    class="wpp-container__logo-tool"
-                                >
-                            </div>
+    <!-- preview da conversa -->
+    <div class="tool-preview-column">
+      <app-device-preview label="Conversa mobile" app="whatsapp">
+        <!-- cabeçalho verde do WhatsApp -->
+        <div class="wpp-chat__header">
+          <svg
+            class="wpp-chat__back"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
 
-                            <div class="wpp-container__name">
-                                Writer toolbox &#x2705;
-                            </div>
+          <div class="wpp-chat__avatar" aria-hidden="true">WT</div>
 
-                            <div class="wpp-container__settings">
-                                . . .
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="wpp-container__date">
-                    <div class="wpp-container__date-text">Hoje</div>
-                </div>
+          <div class="wpp-chat__profile">
+            <div class="wpp-chat__name-row">
+              <span class="wpp-chat__name">Writer Toolbox</span>
 
-                @for (whatsapp of whatsapp; track $index) {
-                    <div class="wpp-container__message-wpp">
-                        
-                        <span class="wpp-container__message-text-wpp">
-                            {{ getPreviewText(whatsapp.message) || 'Sua mensagem aparecerá aqui conforme você digita.' }}
-                            
-                            @if (shouldShowReadMore(whatsapp.message)) {
-                                <button
-                                        class="wpp-container__message-see-more"
-                                        //(click)="openModal($index)"
-                                    >
-                                        Ler mais
-                                </button>
-                            }
-                        </span>
-
-                        <div class="wpp-container__botoes">
-                            <span class="wpp-container__btn-primary">
-                                {{ getPreviewText(whatsapp.button) || 'Saiba mais' }} 
-                            </span>
-
-                            <span class="wpp-container__btn-outline">
-                                {{ getPreviewText(whatsapp.buttonTwo) || 'Agora não' }}
-                            </span>
-                        </div>
-                    </div>
-                }
+              <!-- selo de verificação -->
+              <svg
+                class="wpp-chat__verified"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="#25D366"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 2l2.4 2.4 3.4-.5 1.1 3.2 3.1 1.3-.5 3.4L24 14.2l-2.4 2.4.5 3.4-3.2 1.1-1.3 3.1-3.4-.5L12 26l-2.4-2.4-3.4.5-1.1-3.2-3.1-1.3.5-3.4L0 14.2l2.4-2.4-.5-3.4 3.2-1.1 1.3-3.1 3.4.5L12 2z"
+                  transform="scale(0.92) translate(1 0)"
+                />
+                <path
+                  d="M9 12.5l2 2 4-4.5"
+                  stroke="#ffffff"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  fill="none"
+                />
+              </svg>
             </div>
-        </ng-content>
-    </app-device-preview>
-</div>
+            <span class="wpp-chat__status">Conta comercial</span>
+          </div>
+
+          <svg
+            class="wpp-chat__menu"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="5" r="1.8" />
+            <circle cx="12" cy="12" r="1.8" />
+            <circle cx="12" cy="19" r="1.8" />
+          </svg>
+        </div>
+
+        <!-- corpo da conversa -->
+        <div class="wpp-chat__body">
+          <span class="wpp-chat__date-pill">Hoje</span>
+
+          <div class="wpp-chat__bubble">
+            <p class="wpp-chat__message">
+              {{ previewMessage() }}
+              @if (isTruncated()) {
+                <button type="button" class="wpp-chat__read-more" (click)="toggleReadMore()">
+                  {{ isExpanded() ? 'Mostrar menos' : 'Ler mais' }}
+                </button>
+              }
+            </p>
+            <span class="wpp-chat__time">10:41</span>
+
+            <div class="wpp-chat__actions">
+              <span class="wpp-chat__action-btn">
+                {{ primaryButton() || 'Saiba mais' }}
+              </span>
+              <span class="wpp-chat__action-btn">
+                {{ secondaryButton() || 'Agora não' }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </app-device-preview>
+    </div>
+  </div>
+</section>
