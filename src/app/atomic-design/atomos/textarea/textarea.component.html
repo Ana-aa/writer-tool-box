@@ -1,7 +1,7 @@
 <textarea
   class="textarea"
-  [placeholder]="placeholder"
-  [attr.maxlength]="maxlength"
-  [value]="value"
+  [placeholder]="placeholder()"
+  [value]="value()"
   (input)="onInput($event)"
+  [id]="id()"
 ></textarea>

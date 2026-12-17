@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { CountCaracter } from './count-caracter.component';
+import { CountCaracterComponent } from './count-caracter.component';
 
-describe('CountCaracter', () => {
-  let component: CountCaracter;
-  let fixture: ComponentFixture<CountCaracter>;
+describe('CountCaracterComponent', () => {
+  let component: CountCaracterComponent;
+  let fixture: ComponentFixture<CountCaracterComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CountCaracter],
+      imports: [CountCaracterComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(CountCaracter);
+    fixture = TestBed.createComponent(CountCaracterComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

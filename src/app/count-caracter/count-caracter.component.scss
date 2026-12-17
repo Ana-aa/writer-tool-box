@@ -1,84 +1,133 @@
 @use '../../styles/variables' as *;
-@use '../../styles/textarea' as *;
 
 .count-caracter {
-    display: flex;
-    flex-direction: column;
-    padding: 3rem;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
 
-    &__title {
-        font-size: 1.5rem;
-        font-weight: 650;
-        margin-bottom: 0.8rem;
-        color: $light-purple;
-    }
+  &__header {
+    margin-bottom: 1.5rem;
+  }
 
-    &__result {
-        margin-top: 0.9rem;
-        display: flex;
-        flex-direction: column;
-    }
-
-    &__result-text-container {
-        display: flex;
-        flex-direction: row;
-        justify-content: space-between;
-        margin-top: 10px;
-    }
-
-    &__char-bar-container {
-        width: 100%;
-        height: 8px;
-        border-radius: 999px;
-        margin-top: 0.5rem;
-        background-color: #FFFFFF;
-        overflow: hidden;
-    }
-
-    &__char-bar {
-        width: 0;
-        height: 100%;
-        border-radius: 999px;
-        transition: width 0.3s ease, background 0.2s;
-
-        &--ok {
-        background-color: $light-purple;
-        }
-
-        &--warning {
-            background-color: $light-alert;
-        }
-
-        &--danger {
-            background-color: $light-red-error;
-        }
-    }
-
-    &__result-count {
-        width: fit-content;
-        height: 100%;
-        font-size: 0.9rem;
-        color: $light-primary;
-        padding: 0.2rem 0.5rem;
-        border-radius: 20px;
-
-        &--ok {
-        background-color: $light-purple;
-        }
-
-        &--warning {
-            background-color: $light-alert;
-        }
-
-        &--danger {
-            background-color: $light-red-error;
-        }
-    }
+  &__title {
+    margin: 0 0 0.25rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: $light-text;
+    letter-spacing: -0.02em;
+  }
+ 
+  &__subtitle {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: $light-text-secondary;
+  }
 }
 
-.textarea {
+.count-card {
+  background-color: $light-surface;
+  border: 1px solid $border-light;
+  border-radius: $border-radius-lg;
+  padding: 1.5rem;
+  box-shadow: $shadow-sm;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  ::ng-deep .textarea {
+    min-height: 220px;
+    font-size: 1rem;
+  }
+
+  ::ng-deep .label-input__label:empty {
+    display: none;
+  }
+
+  &__top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+
+    app-text-input {
+      width: auto;
+    }
+  }
+
+  &__text {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: $light-text-secondary;
+    text-transform: uppercase;
+  }
+
+  &__char-bar-container {
     width: 100%;
-    height: 250px;
-    padding: 1rem;
-    color: #9061F9;
+    height: 6px;
+    background-color: $light-subtle;
+    border-radius: $border-pill;
+    overflow: hidden;
+  }
+
+  &__char-bar {
+    height: 100%;
+    max-width: 100%;
+    border-radius: $border-pill;
+    transition: width 0.15s ease, background-color 0.2s ease;
+
+    &--ok {
+      background-color: $light-purple;
+    }
+
+    &--warning {
+      background-color: $status-warn-bg;
+    }
+
+    &--danger {
+      background-color: $status-danger-bg;
+    }
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid $border-light;
+  }
+
+  &__metrics {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+  }
+}
+
+.metric-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.3rem 0.65rem;
+  font-size: 0.75rem;
+  color: $light-text-secondary;
+  background-color: $light-subtle;
+  border: 1px solid $border-light;
+  border-radius: $border-radius-sm;
+  font-variant-numeric: tabular-nums;
+
+  strong {
+    color: $light-text;
+    font-weight: 600;
+  }
 }

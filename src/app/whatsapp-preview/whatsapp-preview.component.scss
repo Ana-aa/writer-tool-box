@@ -1,189 +1,203 @@
-@use '../../styles/button' as *;
 @use '../../styles/variables' as *;
 
-:host ::ng-deep .device-phone {
-    margin-bottom: 1rem;
-    margin-top: 50px;
+.wpp-page {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+
+  &__header {
+    margin-bottom: 1.5rem;
+  }
+
+  &__title {
+    margin: 0 0 0.25rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: $light-text;
+    letter-spacing: -0.02em;
+  }
+
+  &__subtitle {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: $light-text-secondary;
+  }
+
+  &__workspace {
+    padding: 0;
+    align-items: start;
+  }
+
+  &__editor-column {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid $border-light;
+  }
 }
 
-:host ::ng-deep .device-content {
-    width: 425px !important;
-    display: flex;
-    margin-left: 40px;
-}
-
-.wpp-container {
-    display: flex;
-    flex-direction: row;
-    padding: 48px;
-
-    h2 {
-        font-size: 2rem;
-        font-weight: 650;
-        color: #9061F9;
-        margin-bottom: 0.8rem;
-    }
-
-    &__preview-wpp {
-        display: flex;
-        flex-direction: column;
-        width: 100%;
-        height: 350px;
-        border-radius: 16px 16px 0 0;
-        position: absolute;
-        z-index: -1;
-        background-image: url('../../assets/img/wpp.jpg');
-    }
-
-    &__box-top-wpp {
-        height: 40px;
-        margin: 0 auto;
-        padding: 5px;
-        background-color: #1DAA61;
-        border-radius: 10px 10px 0 0;
-    }
-
-    &__elements {
-        display: flex;
-        width: 100%;
-        flex-direction: row;
-        align-items: center;
-    }
-
-    &__icon-back {
-        width: 15px;
-        height: 15px;
-        margin-bottom: 15px;
-    }
-
-    &__logo-icon {
-        width: 20px;
-        height: 20px;
-        background-color: #B69FFB;
-        border-radius: 50%;
-        margin-left: 50px;
-    }
-
-    &__logo-tool {
-        width: 20px;
-        height: 20px;
-        border-radius: 50%;
-    }
-
-    &__name {
-        font-size: 1rem;
-        margin: 10px 0 10px 30px;
-        color: #ffffff;
-    }
-
-    &__settings {
-        rotate: 90deg;
-        font-weight: 600;
-        margin-left: 240px;
-        color: #ffffff;
-        margin-bottom: 15px;
-    }
-
-    &__message {
-        display: flex;
-        flex-direction: column;
-        margin-top: 50px;
-    }
-
-    &__date {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    &__date-text {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin: 0 0 5px;
-        padding: 8px;
-        width: 40px;
-        height: 20px;
-        background-color: #ffffff;
-        border-radius: 10px;
-        font-size: 9px;
-    }
-
-    &__message-wpp {
-        width: 350px;
-        max-height: 280px;
-        margin: 0 0 4px 10px;
-        padding: 10px 10px 0;
-        background-color: #ffffff;
-        border-radius: 0 8px 8px;
-        word-break: break-word;
-    }
-
-    &__message-text-wpp {
-        white-space: pre-wrap;
-        font-size: 12px;
-        max-height: 250px;
-    }
-
-    &__botoes {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        margin-top: 5px;
-    }
-
-    &__button,
-    &__buttonTwo {
-        display: flex;
-        flex-direction: column;
-        margin-bottom: 5px;
-    }
-
-    &__btn-primary, 
-    &__btn-outline {
-        width: 300px;
-        padding: 5px;
-        color: #1DAA61;
-        border-top: 1px solid rgb(185, 185, 185);
-        text-align: center;
-        font-size: 12px;
-    }
-
-    &__message-see-more {
-        background: none;
-        border: none;
-        color: #1DAA61;
-        cursor: pointer;
-        font-size: 11px;
-    }
+.tool-preview-column {
+  position: sticky;
+  top: 5.5rem;
+  align-self: start;
 }
 
 .preview-tip {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 10px;
-    margin-top: 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.625rem 0.75rem;
+  background-color: $status-warn-bg;
+  color: $status-warn-text;
+  border-radius: $border-radius-sm;
+  font-size: 0.75rem;
+  line-height: 1.4;
 
-    &__text {
-        display: flex;
-        align-items: center;
-        justify-content: flex-start;
-        gap: 10px;
-    }
-
-    &__icon {
-        width: 15px;
-        height: 15px;
-        filter: brightness(0) saturate(100%) invert(42%) sepia(97%) saturate(1462%) hue-rotate(236deg) brightness(96%) contrast(95%);
-    }
-
-    &__paragrafh {
-        font-size: 14px;
-        color: $light-purple-hover;
-        margin: 0;
-        white-space: pre-line;
-    }
+  svg {
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
 }
 
+/* whatsapp */
+.wpp-chat {
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.625rem 0.875rem;
+    background-color: #075e54;
+    color: #ffffff;
+  }
+
+  &__back,
+  &__menu {
+    flex-shrink: 0;
+    opacity: 0.95;
+  }
+
+  &__avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: $light-purple;
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  &__profile {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__name-row {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  &__name {
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__verified {
+    flex-shrink: 0;
+  }
+
+  &__status {
+    font-size: 0.6875rem;
+    opacity: 0.85;
+  }
+
+  &__body {
+    min-height: 360px;
+    padding: 1rem 0.875rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.875rem;
+  }
+
+  &__date-pill {
+    align-self: center;
+    padding: 0.2rem 0.65rem;
+    background-color: #ffffff;
+    color: $light-text-secondary;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    border-radius: 8px;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.06);
+  }
+
+  &__bubble {
+    width: 92%;
+    background-color: #ffffff;
+    border-radius: 0 10px 10px 10px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__message {
+    margin: 0;
+    padding: 0.75rem 0.875rem 0.25rem;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: $light-text;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  &__read-more {
+    padding: 0;
+    margin-left: 0.25rem;
+    background: none;
+    border: none;
+    color: #027eb5;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  &__time {
+    align-self: flex-end;
+    padding: 0 0.75rem 0.5rem;
+    font-size: 0.6875rem;
+    color: $light-text-placeholder;
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__action-btn {
+    padding: 0.65rem 0.75rem;
+    text-align: center;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #00a884;
+    border-top: 1px solid $border-light;
+    background-color: #ffffff;
+  }
+}

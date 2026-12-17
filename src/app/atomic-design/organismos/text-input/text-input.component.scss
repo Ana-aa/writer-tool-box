@@ -1,0 +1,74 @@
+@use '../../../../styles/variables' as *;
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 28px;
+  }
+
+  &__limit-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.6rem;
+    margin-left: auto;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: $light-text-secondary;
+    background-color: $light-subtle;
+    border: 1px solid $border-light;
+    border-radius: $border-radius-sm;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+
+    &:hover {
+      border-color: $border-hover;
+      color: $light-text;
+    }
+
+    &:focus-within {
+      background-color: $light-surface;
+      border-color: $light-purple;
+      box-shadow: 0 0 0 2px $light-purple-soft;
+    }
+  }
+
+  &__limit-input {
+    width: 2.6ch;
+    min-width: 24px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: $light-text-secondary;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+
+    &:focus {
+      outline: none;
+    }
+
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    -moz-appearance: textfield;
+  }
+
+  &__limit-icon {
+    color: $light-text-placeholder;
+    flex-shrink: 0;
+  }
+}

@@ -1,12 +1,15 @@
 :host {
-    display: flex;
-    flex-direction: column;
-    height: 100vh;
-    overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
-.main {
-    display: flex;
-    flex-grow: 1;
-    flex-direction: column;
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-content {
+  flex: 1;
 }

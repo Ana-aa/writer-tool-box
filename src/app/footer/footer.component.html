@@ -1,9 +1,25 @@
 <footer class="footer">
-    <div class="footer__container">
-        <p class="footer__text">
-            Ferramenta dedicada ao amor da minha vida!
-            Pensou em alguma melhoria? Envia um e-mail para: 
-            <span class="footer__email">toolboxwriter@gmail.com</span>
-        </p>
-    </div>
+  <div class="footer-text">
+    <p class="footer-text__main">
+      Ferramenta dedicada ao <span class="amor">amor da minha vida!</span>
+    </p>
+
+    <p class="footer-text__main">
+      Pensou em alguma melhoria? Envia um e-mail para:
+      <button
+        type="button"
+        class="footer-text__email"
+        (click)="copyEmail()"
+        title="Clique para copiar o e-mail"
+      >
+        {{ email }}
+      </button>
+
+      @if (copied()) {
+        <span class="footer-text__feedback" role="status" aria-live="polite">
+          E-mail Writer Toolbox copiado!
+        </span>
+      }
+    </p>
+  </div>
 </footer>

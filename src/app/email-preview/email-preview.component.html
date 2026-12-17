@@ -1,134 +1,149 @@
-<div class="email-preview-container">
-    <h2>Preview de e-mail</h2>
-    <div class="email-preview-container__input-device">
-        <div class="email-preview-container__container">
-            @for (email of emails; track $index) {
-                <div class="email-preview-container__input-text" >
-                    <div class="email-preview-container__input-header">
-                        <app-text-input 
-                            [label]="'Nome da empresa'"
-                            [placeholder]="'Digite ou cole o nome da empresa aqui'"
-                            [maxlength]="30"
-                            [(value)]="email.nameEnterprise"
-                            [limit]="limitName"
-                            (valueChange)="onNameChange($event, $index)" 
-                        />
-                    </div>
+<section class="email-page">
+  <div class="email-page__header">
+    <h1 class="email-page__title">Preview de e-mail</h1>
+    <p class="email-page__subtitle">
+      Visualize como remetente, assunto e pré-header disputam atenção na caixa de entrada.
+    </p>
+  </div>
 
-                    <div class="email-preview-container__input-header">
-                        <app-text-input 
-                            [label]="'Assunto'"
-                            [placeholder]="'Digite ou cole o assunto aqui'"
-                            [maxlength]="45"
-                            [(value)]="email.headerText"
-                            [limit]="limitHeader"
-                            (valueChange)="onHeaderChange($event, $index)"
-                        />
-
-                        <app-configuration-count (limitChange)="onHeaderLimitChange($event)" />
-                    </div>
-
-                    <div class="email-preview-container__input-pre-header">
-                        <app-text-input 
-                            [label]="'Pré-header'"
-                            [placeholder]="'Digite ou cole o pré-header aqui'"
-                            [maxlength]="80"
-                            [(value)]="email.preHeaderText"
-                            [limit]="limitPreHeader"
-                            (valueChange)="onPreHeaderChange($event, $index)"
-                        />
-
-                        <app-configuration-count (limitChange)="onPreHeaderLimitChange($event)" />
-
-                        @if (shouldShowPreviewTip($index)) {
-                            <div class="preview-tip">
-                                <span class="preview-tip__text">
-                                    <img 
-                                        src="../../assets/img/atencao.png" 
-                                        alt="Ícone de atenção" 
-                                        class="preview-tip__icon"
-                                    >
-                                    <p 
-                                        class="preview-tip__paragrafh"
-                                        [innerHTML]="warningEmail"
-                                    >
-                                    </p>
-                                </span>
-                            </div>
-                        }
-                    </div>
-                </div>       
-            }
-
-            <div class="btn-preview">
-                <button 
-                    class="btn-primary-purple"
-                    (click)="addNewPreview()"
-                    [disabled]="emails.length >= 2"
-                >
-                    + Adicionar versão 
-                </button> 
-
-                <app-button-clear
-                    [label]="'Limpar'"
-                    (action)="clearEmails()">
-                </app-button-clear>
+  <div class="tool-workspace email-page__workspace">
+    <!-- formulários -->
+    <div class="email-page__editor-column">
+      @for (email of emails(); track $index) {
+        <div 
+          class="tool-editor-card version-card"
+          [class.version-card--collapsed]="collapsedVersions()[$index]"
+        >
+          <button 
+            type="button"
+            class="version-card__header"
+            (click)="toggleVersion($index)"
+            [attr.aria-expanded]="!collapsedVersions()[$index]"
+            [attr.aria-controls]="'version-fields-' + $index"
+          >
+            <div class="version-card__title-group">
+              <span class="version-card__badge">{{ getVersionLabel($index) }}</span>
+              <span class="version-card__title">VERSÃO {{ getVersionLabel($index) }}</span>
             </div>
+
+            <div class="version-card__header-right">
+              <span class="version-card__hint">Campos de linha única otimizados</span>
+              <svg
+                class="version-card__chevron"
+                [class.version-card__chevron--collapsed]="collapsedVersions()[$index]"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>   
+          </button>
+
+          @if (!collapsedVersions()[$index]){
+            <div class="version-card__body" [id]="'version-fields-' + $index">
+              <app-text-input
+                [label]="'Nome da empresa'"
+                [placeholder]="'Ex: Writer Toolbox'"
+                [value]="email.nameEmpresa"
+                (valueChange)="updateField($index, 'nameEmpresa', $event)"
+                [(limit)]="limitName"
+              />
+
+              <app-text-input
+                [label]="'Assunto'"
+                [placeholder]="'Ex: Seu resumo semanal chegou'"
+                [value]="email.headerText"
+                (valueChange)="updateField($index, 'headerText', $event)"
+                [(limit)]="limitHeader"
+              />
+
+              <app-text-input
+                [label]="'Pré-header'"
+                [placeholder]="'Texto complementar que aparece logo após o assunto na caixa de entrada'"
+                [value]="email.preHeaderText"
+                (valueChange)="updateField($index, 'preHeaderText', $event)"
+                [(limit)]="limitPreHeader"
+              />
+            </div>
+          }          
         </div>
-        
+      }
 
-        <app-device-preview [width]="'84%'">
-            <div class="email-device">
-                <div class="header-email">
-                    <div class="menu-hamburguer">
-                        <div class="hamburguer"></div>
-                        <div class="hamburguer"></div>
-                        <div class="hamburguer"></div>
-                    </div>
-                    <div class="search-email">Pesquisar no e-mail</div>
-                    <div class="foto-user"></div>
-                </div>
+      <div class="email-page__actions">
+        <button
+          type="button"
+          class="btn btn-soft-purple"
+          (click)="addNewPreview()"
+          [disabled]="emails().length >= 2"
+        >
+          + Adicionar versão (Teste A/B)
+        </button>
 
-                <div class="top-email">
-                    <p>Caixa de entrada</p>
-                </div>
-
-                @for (email of emails; track $index) {
-                    <div class="container-email">
-                        <div class="box-email">
-                            <div class="icon-container">
-                                <span class="icon">
-                                    <p class="icon__name-icon">WT</p>
-                                </span>
-                            </div>
-                            
-                            <div class="texts-email">
-                                <div class="text-name-email">
-                                    <span class="text-name-device">
-                                        {{ email.nameEnterprise || 'Writer Tool Box' }}
-                                    </span>
-                                    <span class="data">10:41</span>
-                                </div>
-                                
-                                
-                                <div class="text-header-preheader">
-                                    <div class="text-header-email">
-                                        <span class="text-header-device">
-                                            {{ truncateText(email.headerText, 45) || 'Seu assunto aparecerá aqui' }}
-                                        </span>
-                                    </div>
-
-                                    <div class="text-pre-header-email">
-                                        <span class="text-pre-header-device">
-                                            {{ truncateText(email.preHeaderText, 60) || 'O pré-header complementa o assunto na caixa de entrada.' }} 
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                }        
-            </div>
-        </app-device-preview>
+        <app-button-clear label="Limpar tudo" (click)="clearEmails()" />
+      </div>
     </div>
-</div>
+
+    <!-- preview da caixa de entrada -->
+    <div class="tool-preview-column">
+      <app-device-preview label="Caixa de entrada mobile" app="email" >
+
+        <div class="inbox">
+          <!-- barra de pesquisa gmail -->
+          <div class="inbox__search-bar" aria-hidden="true">
+            <svg
+              class="inbox__menu-icon"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+            <span class="inbox__search-text">Pesquisar no e-mail</span>
+            <span class="inbox__user-avatar">WT</span>
+          </div>
+
+          <span class="inbox__section-label">CAIXA DE ENTRADA</span>
+
+          <div class="inbox__list">
+            @for (email of emails(); track $index) {
+              <div class="inbox__item">
+                <div class="inbox__sender-avatar" aria-hidden="true">WT</div>
+
+                <div class="inbox__content">
+                  <div class="inbox__row">
+                    <span class="inbox__sender">
+                      {{ email.nameEmpresa || 'Writer Toolbox'}}
+                    </span>
+                    <span class="inbox__time">09:01</span>
+                  </div>
+                  
+                  <p class="inbox__subject">
+                    {{ email.headerText || 'Seu assunto aparecerá aqui'}}
+                  </p>
+                  
+                  <p class="inbox__preheader">
+                    {{ email.preHeaderText || 'O pré-header complementa o assunto na caixa de entrada.'}}
+                  </p>
+
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </app-device-preview>
+    </div>
+  </div>
+</section>

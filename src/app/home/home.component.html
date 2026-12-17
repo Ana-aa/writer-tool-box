@@ -1,67 +1,17 @@
 <section class="home">
+  <div class="home__header">
+    <h1 class="home__title">Writer Toolbox</h1>
 
-    <h1 class="home__title">Writer toolbox - Ferramenta para writers</h1>
-        
     <h2 class="home__subtitle">Escreva, teste e visualize suas comunicações em um só lugar.</h2>
 
-    <p class="home__paragraph">Confira limites de caracteres e visualize como seus conteúdos podem aparecer antes do disparo.</p>
+    <p class="home__paragraph">
+      Confira limites de caracteres e visualize como seus conteúdos podem aparecer antes do disparo.
+    </p>
+  </div>
 
-    <div class="home__cards-container">
-        
-        <a routerLink="/count-caracter">
-            <div class="card">
-                <img 
-                    src="../../assets/img/pages-wtb/contador.PNG" 
-                    alt="Contador de caracteres do Writer toolbox" 
-                    class="card-img-top"
-                >
-                <div class="card-body">
-                    <h2 class="card-title">Contador de caracteres</h2>
-                    <p class="card-text">Conte os caracteres em tempo real e defina o limite do seu texto.</p>
-                </div>
-            </div>
-        </a>
-
-        <a routerLink="/push-preview">
-            <div class="card">
-                <img 
-                    src="../../assets/img/pages-wtb/push.PNG" 
-                    alt="Preview de Push do Writer toolbox" 
-                    class="card-img-top"
-                >
-                <div class="card-body">
-                    <h2 class="card-title">Preview de push</h2>
-                    <p class="card-text">Teste título e mensagem e veja como o push pode aparecer no mobile.</p>
-                </div>
-            </div>
-        </a>
-
-        <a routerLink="/email-preview">
-            <div class="card">
-                <img 
-                    src="../../assets/img/pages-wtb/email.PNG" 
-                    alt="Preview de Email do Writer toolbox" 
-                    class="card-img-top"
-                >
-                <div class="card-body">
-                    <h2 class="card-title">Preview de e-mail</h2>
-                    <p class="card-text">Compare como assunto e pré-header aparecem na caixa de entrada.</p>
-                </div>
-            </div>
-        </a>
-
-        <a routerLink="/whatsapp-preview">
-            <div class="card">
-                <img 
-                    src="../../assets/img/pages-wtb/wpp.PNG" 
-                    alt="Preview de WhatsApp do Writer toolbox" 
-                    class="card-img-top"
-                >
-                <div class="card-body">
-                    <h2 class="card-title">Preview de WhatsApp</h2>
-                    <p class="card-text">Visualize mensagem e botões no formato da conversa.</p>
-                </div>
-            </div>
-        </a>
+  <div class="home__container">
+    <div class="home__count-caracter">
+      <app-count-caracter />
     </div>
+  </div>
 </section>

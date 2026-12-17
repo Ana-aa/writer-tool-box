@@ -1,39 +1,82 @@
-<div class="count-caracter">
+<section class="count-caracter">
+  <div class="count-caracter__header">
     <h1 class="count-caracter__title">Contador de caracteres</h1>
-    <textarea 
-        #textArea
-        class="textarea"
-        id="textarea"
-        placeholder="Digite ou cole seu texto aqui"
-        (input)="onTextChange($event)"
-    ></textarea>
-    
-    <div class="count-caracter__result">
-        <div class="count-caracter__char-bar-container">
-            <div 
-                #charBar 
-                class="count-caracter__char-bar"
-                [ngClass]="'count-caracter__char-bar--' + getBarStatus()"
-            ></div>
-        </div>
+    <p class="count-caracter__subtitle">
+      Escreva ou cole seu texto para acompanhar o limite em tempo real.
+    </p>
+  </div>
 
-        <div class="count-caracter__result-text-container">
-            <span 
-                id="result-count"
-                class="count-caracter__result-count"
-                [ngClass]="'count-caracter__result-count--' + getBarStatus()"
-            >
-                {{ charCount }} / {{ characterLimit }}
+  <div class="count-card">
+    <div class="count-card__top-bar">
+      <span class="count-card__text">SEU TEXTO</span>
 
-            </span>
-        </div>        
+      <!-- limite de caracters -->
+      <app-text-input
+        [showInput]="false"
+        [showLimitControl]="true"
+        [showResult]="false"
+        [(limit)]="characterLimit"
+      />
+    </div>
 
-    <app-configuration-count (limitChange)="onLimitChange($event)" />
-
-    <app-button-clear
-        [label]="'Limpar'"
-        (click)="clearCount()"
+    <app-text-input
+      [label]="''"
+      [placeholder]="'Digite ou cole seu texto aqui'"
+      [(value)]="text"
+      [limit]="characterLimit()"
+      [showLimitControl]="false"
+      [showResult]="false"
     />
-</div>
 
- 
+    <!-- Barra de pogresso (char-bar)-->
+    <div class="count-card__char-bar-container" aria-hidden="true">
+      <div
+        class="count-card__char-bar"
+        [class]="'count-card__char-bar--' + barStatus()"
+        [style.width.%]="barPercentage()"
+      ></div>
+    </div>
+
+    <!--Rodapé com métricas -->
+    <div class="count-card__footer">
+      <div class="count-card__metrics">
+        <app-result-char 
+          [value]="text()"
+          [limit]="characterLimit()"
+          [showLimitCaracter]="false"
+          [showCaracter]="true"
+          suffix="caracteres"
+        />
+        <span class="metric-pill">
+          Sem espaços: <strong>{{ charsWithoutSpaces() }}</strong>
+        </span>
+        <span class="metric-pill">
+          Palavras: <strong>{{ wordCount() }}</strong>
+        </span>
+        <span class="metric-pill">
+          Leitura: <strong>{{ readingTime() }}</strong>
+        </span>
+      </div>
+
+      <div class="count-card__actions">
+        <app-button-clear
+          [label]="'Limpar'"
+          (click)="clearCount()"
+        />
+
+        <button 
+          type="button"
+          class="btn btn-primary"
+          [disabled]="!text()"
+          (click)="copyText()"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span>{{ copied() ? 'Copiado!' : 'Copiar texto' }}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

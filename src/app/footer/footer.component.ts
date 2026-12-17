@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 
 @Component({
   selector: 'app-footer',
@@ -6,4 +6,14 @@ import { Component } from '@angular/core';
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.scss',
 })
-export class FooterComponent {}
+export class FooterComponent {
+  readonly email = 'toolboxwriter@gmail.com';
+  readonly copied = signal<boolean>(false);
+
+  protected async copyEmail(): Promise<void> {
+    await navigator.clipboard.writeText(this.email);
+    this.copied.set(true);
+
+    setTimeout(() => this.copied.set(false), 2000);
+  }
+}

@@ -1,7 +1,16 @@
 <span
-  id="result-char"
   class="result-char__result-count"
-  [ngClass]="'result-char__result-count--' + getStatus(charCount, limit)"
+  [class.result-char__result-count--ok]="status() === 'ok'"
+  [class.result-char__result-count--warning]="status() === 'warning'"
+  [class.result-char__result-count--danger]="status() === 'danger'"
+  aria-live="polite"
 >
-  {{ charCount }} / {{ limit }}
+  @if (showLimitCaracter()){ 
+    {{ charCount() }} / {{ limit() }}
+  }
+
+  @if (showCaracter()) {
+    {{ charCount() + ' ' + suffix() }} 
+  }
 </span>
+ 

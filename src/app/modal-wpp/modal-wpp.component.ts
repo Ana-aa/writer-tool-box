@@ -7,7 +7,6 @@ import { Component, ElementRef, ViewChild } from '@angular/core';
   styleUrl: './modal-wpp.component.scss',
 })
 export class ModalWppComponent {
-
   @ViewChild('modalElement') modalElement!: ElementRef;
 
   open(): void {
