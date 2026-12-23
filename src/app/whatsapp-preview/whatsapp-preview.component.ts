@@ -3,6 +3,7 @@ import { TextInputComponent } from '../atomic-design/organismos/text-input/text-
 import { ButtonClearComponent } from '../atomic-design/atomos/button-clear/button-clear.component';
 import { DevicePreview } from '../device-preview/device-frame.component';
 import { WriterStateService } from '../writer-state.service';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-whatsapp-preview',
@@ -12,6 +13,7 @@ import { WriterStateService } from '../writer-state.service';
 })
 export class WhatsappPreviewComponent {
   private readonly state = inject(WriterStateService);
+  private readonly sanitizer = inject(DomSanitizer);
 
   public readonly message = this.state.wppMessage;
   public readonly primaryButton = this.state.wppPrimaryButton;
@@ -24,6 +26,7 @@ export class WhatsappPreviewComponent {
   public readonly isExpanded = signal<boolean>(false);
   public readonly copied = signal<boolean>(false);
 
+  // referência visual para simular o "Ler mais" do WhatsApp.
   public readonly isTruncated = computed(() => this.message().length > 350);
 
 
@@ -32,6 +35,23 @@ export class WhatsappPreviewComponent {
     if (!text) return 'Sua mensagem aparecerá aqui conforme você digita.';
     if (this.isExpanded() || !this.isTruncated()) return text;
     return text.slice(0, 350) + '...';
+  });
+
+  public readonly formattedPreviewMessage = computed<SafeHtml>(() => {
+    const rawText = this.previewMessage();
+
+    const escaped = rawText
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+
+    const formatted = escaped
+      .replace(/\*(.*?)\*/g, '<strong>$1</strong>') // *negrito*
+      .replace(/_(.*?)_/g, '<em>$1</em>')           // _itálico_
+      .replace(/~(.*?)~/g, '<del>$1</del>')         // ~tachado~
+      .replace(/\n/g, '<br>');                      // quebras de linha
+
+    return this.sanitizer.bypassSecurityTrustHtml(formatted);
   });
 
   public readonly showReadMore = computed(() => this.message().length > 350);

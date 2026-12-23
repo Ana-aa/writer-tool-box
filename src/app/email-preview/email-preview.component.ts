@@ -1,10 +1,9 @@
-import { Component, ElementRef, input, output, ViewChild, EventEmitter, signal, inject } from '@angular/core';
+import { Component, signal, inject, computed } from '@angular/core';
 import { DevicePreview } from '../device-preview/device-frame.component';
-import { ConfigurationCountComponent } from '../configuration/configuration-count.component';
-import { FormsModule } from '@angular/forms';
 import { ButtonClearComponent } from '../atomic-design/atomos/button-clear/button-clear.component';
 import { TextInputComponent } from '../atomic-design/organismos/text-input/text-input.component';
 import { WriterStateService } from '../writer-state.service';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 
 export interface EmailVersion {
   nameEmpresa: string;
@@ -24,6 +23,7 @@ export interface EmailVersion {
 })
 export class EmailPreview {
   private readonly state = inject(WriterStateService);
+  private readonly sanitizer = inject(DomSanitizer);
 
   public readonly limitName = this.state.emailLimitName;
   public readonly limitHeader = this.state.emailLimitHeader;
@@ -65,6 +65,31 @@ export class EmailPreview {
     this.limitHeader.set(45);
     this.limitPreHeader.set(80);
   }
+
+  protected formatText(rawText: string): SafeHtml {
+    if (!rawText) return '';
+
+    const escaped = rawText
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+
+    const formatted = escaped
+      .replace(/\*(.*?)\*/g, '<strong>$1</strong>') // *negrito*
+      .replace(/_(.*?)_/g, '<em>$1</em>')           // _itálico_
+      .replace(/~(.*?)~/g, '<del>$1</del>')         // ~tachado~
+      .replace(/\n/g, '<br>');                      // quebras de linha
+
+    return this.sanitizer.bypassSecurityTrustHtml(formatted);
+  }
+
+  public readonly formattedEmails = computed(() =>
+    this.emails().map((email) => ({
+      ...email,
+      headerHtml: this.formatText(email.headerText),
+      preHeaderHtml: this.formatText(email.preHeaderText),
+    }))
+  );
 
   // teste A/B
   protected getVersionLabel(index: number): string {

@@ -156,7 +156,7 @@
           <span class="wpp-chat__date-pill">Hoje</span>
 
           <div class="wpp-chat__bubble">
-            <p class="wpp-chat__message">
+            <p class="wpp-chat__message" [innerHTML]="formattedPreviewMessage()">
               {{ previewMessage() }}
               @if (isTruncated()) {
                 <button type="button" class="wpp-chat__read-more" (click)="toggleReadMore()">

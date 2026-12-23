@@ -118,7 +118,7 @@
           <span class="inbox__section-label">CAIXA DE ENTRADA</span>
 
           <div class="inbox__list">
-            @for (email of emails(); track $index) {
+            @for (email of formattedEmails(); track $index) {
               <div class="inbox__item">
                 <div class="inbox__sender-avatar" aria-hidden="true">WT</div>
 
@@ -130,12 +130,12 @@
                     <span class="inbox__time">09:01</span>
                   </div>
                   
-                  <p class="inbox__subject">
-                    {{ email.headerText || 'Seu assunto aparecerá aqui'}}
+                  <p class="inbox__subject" [innerHTML]="formatText(email.headerText)">
+                    {{ email.headerHtml || 'Seu assunto aparecerá aqui'}}
                   </p>
                   
                   <p class="inbox__preheader">
-                    {{ email.preHeaderText || 'O pré-header complementa o assunto na caixa de entrada.'}}
+                    {{ email.preHeaderHtml || 'O pré-header complementa o assunto na caixa de entrada.'}}
                   </p>
 
                 </div>
