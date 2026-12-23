@@ -1,63 +1,139 @@
 <div class="device-preview">
-  <!-- Título + seletor largura -->
+  <!-- Título + controles alinhados -->
   <div class="device-preview__header">
-    <span class="device-preview__label"> {{ label() }}</span>
+    <!-- Slot para controles específicos (ex.: Caixa de entrada | E-mail aberto) -->
+    <ng-content select="[previewControls]"></ng-content>
 
-    <div 
-      class="device-preview__controls"
-      role="group"
-      aria-label="Largura da tela"
-    >
-      <button
-        type="button"
-        class="device-preview__toggle"
-        [class.device-preview__toggle--active]="viewport() === '375'"
-        (click)="setViewport('375')"
-      >
-        375px
-      </button>
-      <button
-        type="button"
-        class="device-preview__toggle"
-        [class.device-preview__toggle--active]="viewport() === '320'"
-        (click)="setViewport('320')"
-      >
-        320px
-      </button>
+    <!-- Controles de dispositivo à direita -->
+    <div class="device-preview__actions">
+      @if (deviceMode() === 'mobile') {
+        <div class="device-preview__controls" role="group" aria-label="Largura da tela">
+          <button
+            type="button"
+            class="device-preview__toggle"
+            [class.device-preview__toggle--active]="viewport() === '375'"
+            [attr.aria-pressed]="viewport() === '375'"
+            (click)="setViewport('375')"
+          >
+            375px
+          </button>
+          <button
+            type="button"
+            class="device-preview__toggle"
+            [class.device-preview__toggle--active]="viewport() === '320'"
+            [attr.aria-pressed]="viewport() === '320'"
+            (click)="setViewport('320')"
+          >
+            320px
+          </button>
+        </div>
+      }
+
+      @if (showDesktopToggle()) {
+        <div class="device-preview__controls" role="group" aria-label="Tipo de dispositivo">
+          <button
+            type="button"
+            class="device-preview__toggle"
+            [class.device-preview__toggle--active]="deviceMode() === 'mobile'"
+            [attr.aria-pressed]="deviceMode() === 'mobile'"
+            (click)="setDeviceMode('mobile')"
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="6" y="2" width="12" height="20" rx="2" ry="2" />
+              <line x1="12" y1="18" x2="12.01" y2="18" />
+            </svg>
+            Celular
+          </button>
+
+          <button
+            type="button"
+            class="device-preview__toggle"
+            [class.device-preview__toggle--active]="deviceMode() === 'desktop'"
+            [attr.aria-pressed]="deviceMode() === 'desktop'"
+            (click)="setDeviceMode('desktop')"
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+              <line x1="8" y1="21" x2="16" y2="21" />
+              <line x1="12" y1="17" x2="12" y2="21" />
+            </svg>
+            Desktop
+          </button>
+        </div>
+      }
     </div>
   </div>
-   
+
   <!-- Frame -->
-  <div 
+  <div
     class="device-preview__frame"
     [class]="'device-preview__frame device-preview__frame--' + app()"
-    [style.width.px]="viewport()"
+    [class.device-preview__frame--desktop]="deviceMode() === 'desktop'"
+    [style.width.px]="deviceMode() === 'mobile' ? viewport() : null"
   >
+    @if (deviceMode() === 'mobile') {
+      <div class="device-preview__status-bar" aria-hidden="true">
+        <span class="device-preview__time">09:41</span>
 
-  <!-- status bar -->
-    <div
-      class="device-preview__status-bar"
-      aria-hidden="true"
-    >
-      <span class="device-preview__time">09:41</span>
+        <div class="device-preview__icons">
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+            <path d="M1.42 9a16 16 0 0 1 21.16 0" />
+            <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+            <circle cx="12" cy="20" r="1" fill="currentColor" />
+          </svg>
 
-      <div class="device-preview__icons">
-        <!-- wi-fi -->
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M5 12.55a11 11 0 0 1 14.08 0" />
-          <path d="M1.42 9a16 16 0 0 1 21.16 0" />
-          <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
-          <circle cx="12" cy="20" r="1" fill="currentColor" />
-        </svg>
-
-        <!-- bateria -->
-        <svg width="20" height="14" viewBox="0 0 24 14" fill="none">
-          <rect x="1" y="2" width="19" height="10" rx="2.5" stroke="currentColor" stroke-width="1.5" />
-          <rect x="3" y="4" width="15" height="6" rx="1" fill="currentColor" />
-          <path d="M22 5.5v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-        </svg>
+          <svg width="20" height="14" viewBox="0 0 24 14" fill="none">
+            <rect
+              x="1"
+              y="2"
+              width="19"
+              height="10"
+              rx="2.5"
+              stroke="currentColor"
+              stroke-width="1.5"
+            />
+            <rect x="3" y="4" width="15" height="6" rx="1" fill="currentColor" />
+            <path d="M22 5.5v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+        </div>
       </div>
-    </div>
+    } @else {
+      <div class="device-preview__window-bar" aria-hidden="true">
+        <span class="device-preview__dot device-preview__dot--close"></span>
+        <span class="device-preview__dot device-preview__dot--minimize"></span>
+        <span class="device-preview__dot device-preview__dot--expand"></span>
+      </div>
+    }
 
     <div class="device-preview__content">
       <ng-content></ng-content>
