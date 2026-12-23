@@ -1,4 +1,4 @@
-import { effect, Injectable, Service, signal } from '@angular/core';
+import { effect, Injectable, signal } from '@angular/core';
 import { EmailVersion } from './email-preview/email-preview.component';
 
 const STORAGE_KEY = 'writer-tool-box:state';
@@ -10,7 +10,7 @@ export class WriterStateService {
 
   // contador
   public readonly countText = signal<string>('');
-  public readonly countLimit = signal<number>(30);
+  public readonly countLimit = signal<number>(2000);
 
   // wpp
   public readonly wppMessage = signal<string>('');
