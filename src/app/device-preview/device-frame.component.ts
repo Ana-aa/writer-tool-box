@@ -1,6 +1,6 @@
 import { Component, input, signal } from '@angular/core';
 
-export type ViewportSize = '375' | '320'
+export type ViewportSize = '375' | '320';
 export type FrameApp = 'push' | 'email' | 'whatsapp';
 
 @Component({

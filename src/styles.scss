@@ -22,6 +22,11 @@ body {
   color: $light-text;
   -webkit-font-smoothing: antialiased;
   line-height: 1.5;
+
+  &::selection {
+    background-color: #9061f9;
+    color: #ffffff;
+  }
 }
 
 /* Botões utilitários base */

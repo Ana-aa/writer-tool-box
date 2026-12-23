@@ -32,7 +32,7 @@ export class PushPreview {
   });
 
   readonly showWarning = computed(
-    () => !this.isExpanded() && (this.title().length >= 25 || this.body().length >= 55)
+    () => !this.isExpanded() && (this.title().length > 45 || this.body().length > 76)
   );
 
   protected toggleExpanded(): void {

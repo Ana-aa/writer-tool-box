@@ -4,7 +4,6 @@ import { PushPreview } from './push-preview/push-preview.component';
 import { EmailPreview } from './email-preview/email-preview.component';
 import { WhatsappPreviewComponent } from './whatsapp-preview/whatsapp-preview.component';
 import { ConfigurationCountComponent } from './configuration/configuration-count.component';
-import { HomeComponent } from './home/home.component';
 
 export const routes: Routes = [
   {

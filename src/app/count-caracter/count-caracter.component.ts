@@ -1,6 +1,4 @@
-import { Component, ViewChild, ElementRef, input, model, signal, computed } from '@angular/core';
-import { NgClass } from '@angular/common';
-import { ConfigurationCountComponent } from '../configuration/configuration-count.component';
+import { Component, signal, computed } from '@angular/core';
 import { ButtonClearComponent } from '../atomic-design/atomos/button-clear/button-clear.component';
 import { TextInputComponent } from '../atomic-design/organismos/text-input/text-input.component';
 import { ResultCharComponent } from '../atomic-design/atomos/result-char/result-char.component';
@@ -65,7 +63,7 @@ export class CountCaracterComponent {
 
   protected clearCount(): void {
     this.text.set('');
-    this.characterLimit.set(30);
+    this.characterLimit.set(2000);
   }
 
   protected async copyText(): Promise<void> {
