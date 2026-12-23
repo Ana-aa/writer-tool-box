@@ -9,12 +9,12 @@
   <div class="tool-workspace email-page__workspace">
     <!-- formulários -->
     <div class="email-page__editor-column">
-      @for (email of emails(); track $index) {
-        <div 
+      @for (email of emails(); track $index; let emailIndex = $index) {
+        <div
           class="tool-editor-card version-card"
           [class.version-card--collapsed]="collapsedVersions()[$index]"
         >
-          <button 
+          <button
             type="button"
             class="version-card__header"
             (click)="toggleVersion($index)"
@@ -27,7 +27,7 @@
             </div>
 
             <div class="version-card__header-right">
-              <span class="version-card__hint">Campos de linha única otimizados</span>
+              <span class="version-card__hint">Campos otimizados</span>
               <svg
                 class="version-card__chevron"
                 [class.version-card__chevron--collapsed]="collapsedVersions()[$index]"
@@ -43,11 +43,12 @@
               >
                 <polyline points="6 9 12 15 18 9"></polyline>
               </svg>
-            </div>   
+            </div>
           </button>
 
-          @if (!collapsedVersions()[$index]){
+          @if (!collapsedVersions()[$index]) {
             <div class="version-card__body" [id]="'version-fields-' + $index">
+              <!-- por hora removendo o nome da empresa (não é necessário pra usuária)--
               <app-text-input
                 [label]="'Nome da empresa'"
                 [placeholder]="'Ex: Writer Toolbox'"
@@ -55,6 +56,7 @@
                 (valueChange)="updateField($index, 'nameEmpresa', $event)"
                 [(limit)]="limitName"
               />
+              -->
 
               <app-text-input
                 [label]="'Assunto'"
@@ -71,8 +73,348 @@
                 (valueChange)="updateField($index, 'preHeaderText', $event)"
                 [(limit)]="limitPreHeader"
               />
+
+              @if (deviceMode() === 'desktop') {
+                <!-- editor de blocos do corpo do e-mail -->
+                <div class="block-editor">
+                  <div class="block-editor__header">
+                    <div class="block-editor__title-row">
+                      <span class="block-editor__label">Corpo do e-mail</span>
+
+                      <div
+                        class="block-item__align"
+                        role="group"
+                        aria-label="Alinhar todos os blocos"
+                      >
+                        <button
+                          type="button"
+                          class="block-item__align-btn"
+                          [class.block-item__align-btn--active]="isAllAligned(emailIndex, 'left')"
+                          [attr.aria-pressed]="isAllAligned(emailIndex, 'left')"
+                          (click)="alignAllBlocks(emailIndex, 'left')"
+                          title="Alinhar todos à esquerda"
+                          aria-label="Alinhar todos os blocos à esquerda"
+                        >
+                          <svg
+                            width="14"
+                            height="14"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            aria-hidden="true"
+                          >
+                            <line x1="3" y1="6" x2="21" y2="6" />
+                            <line x1="3" y1="12" x2="15" y2="12" />
+                            <line x1="3" y1="18" x2="18" y2="18" />
+                          </svg>
+                        </button>
+                        <button
+                          type="button"
+                          class="block-item__align-btn"
+                          [class.block-item__align-btn--active]="isAllAligned(emailIndex, 'center')"
+                          [attr.aria-pressed]="isAllAligned(emailIndex, 'center')"
+                          (click)="alignAllBlocks(emailIndex, 'center')"
+                          title="Centralizar todos"
+                          aria-label="Centralizar todos os blocos"
+                        >
+                          <svg
+                            width="14"
+                            height="14"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            aria-hidden="true"
+                          >
+                            <line x1="3" y1="6" x2="21" y2="6" />
+                            <line x1="6" y1="12" x2="18" y2="12" />
+                            <line x1="4" y1="18" x2="20" y2="18" />
+                          </svg>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="block-editor__toolbar" role="group" aria-label="Adicionar bloco">
+                      <button
+                        type="button"
+                        class="block-editor__add-btn"
+                        (click)="addBlock(emailIndex, 'text')"
+                      >
+                        + Texto
+                      </button>
+                      <button
+                        type="button"
+                        class="block-editor__add-btn"
+                        (click)="addBlock(emailIndex, 'banner')"
+                      >
+                        + Banner
+                      </button>
+                      <button
+                        type="button"
+                        class="block-editor__add-btn"
+                        (click)="addBlock(emailIndex, 'button')"
+                      >
+                        + Botão CTA
+                      </button>
+                      <button
+                        type="button"
+                        class="block-editor__add-btn"
+                        (click)="addBlock(emailIndex, 'divider')"
+                      >
+                        + Divisor
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="block-editor__list">
+                    @for (
+                      block of email.blocks;
+                      track block.id;
+                      let blockIndex = $index;
+                      let isFirst = $first;
+                      let isLast = $last
+                    ) {
+                      <div class="block-item">
+                        <div class="block-item__header">
+                          <span class="block-item__type">
+                            @switch (block.type) {
+                              @case ('text') {
+                                Texto
+                              }
+                              @case ('banner') {
+                                Banner
+                              }
+                              @case ('button') {
+                                Botão CTA
+                              }
+                              @case ('divider') {
+                                Divisor
+                              }
+                            }
+                          </span>
+
+                          <div class="block-item__actions">
+                            <!-- Alinhamento (esquerda | centro) apenas para texto e botão -->
+                            @if (block.type === 'text' || block.type === 'button') {
+                              <div
+                                class="block-item__align"
+                                role="group"
+                                aria-label="Alinhamento do bloco"
+                              >
+                                <button
+                                  type="button"
+                                  class="block-item__align-btn"
+                                  [class.block-item__align-btn--active]="
+                                    (block.align ??
+                                      (block.type === 'button' ? 'center' : 'left')) === 'left'
+                                  "
+                                  [attr.aria-pressed]="
+                                    (block.align ??
+                                      (block.type === 'button' ? 'center' : 'left')) === 'left'
+                                  "
+                                  (click)="updateBlock(emailIndex, block.id, { align: 'left' })"
+                                  title="Alinhar à esquerda"
+                                  aria-label="Alinhar à esquerda"
+                                >
+                                  <svg
+                                    width="14"
+                                    height="14"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    aria-hidden="true"
+                                  >
+                                    <line x1="3" y1="6" x2="21" y2="6" />
+                                    <line x1="3" y1="12" x2="15" y2="12" />
+                                    <line x1="3" y1="18" x2="18" y2="18" />
+                                  </svg>
+                                </button>
+                                <button
+                                  type="button"
+                                  class="block-item__align-btn"
+                                  [class.block-item__align-btn--active]="
+                                    (block.align ??
+                                      (block.type === 'button' ? 'center' : 'left')) === 'center'
+                                  "
+                                  [attr.aria-pressed]="
+                                    (block.align ??
+                                      (block.type === 'button' ? 'center' : 'left')) === 'center'
+                                  "
+                                  (click)="updateBlock(emailIndex, block.id, { align: 'center' })"
+                                  title="Centralizar"
+                                  aria-label="Centralizar"
+                                >
+                                  <svg
+                                    width="14"
+                                    height="14"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    aria-hidden="true"
+                                  >
+                                    <line x1="3" y1="6" x2="21" y2="6" />
+                                    <line x1="6" y1="12" x2="18" y2="12" />
+                                    <line x1="4" y1="18" x2="20" y2="18" />
+                                  </svg>
+                                </button>
+                              </div>
+                            }
+
+                            <!-- Subir / Descer / Excluir -->
+                            <button
+                              type="button"
+                              class="block-item__icon-btn"
+                              [disabled]="isFirst"
+                              (click)="moveBlock(emailIndex, block.id, -1)"
+                              title="Mover para cima"
+                              aria-label="Mover bloco para cima"
+                            >
+                              <svg
+                                class="w-3.5 h-3.5"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2.2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              >
+                                <polyline points="18 15 12 9 6 15"></polyline>
+                              </svg>
+                            </button>
+                            <button
+                              type="button"
+                              class="block-item__icon-btn"
+                              [disabled]="isLast"
+                              (click)="moveBlock(emailIndex, block.id, 1)"
+                              title="Mover para baixo"
+                              aria-label="Mover bloco para baixo"
+                            >
+                              <svg
+                                class="w-3.5 h-3.5"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2.2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              >
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                              </svg>
+                            </button>
+                            <button
+                              type="button"
+                              class="block-item__icon-btn block-item__icon-btn--danger"
+                              (click)="removeBlock(emailIndex, block.id)"
+                              title="Remover bloco"
+                              aria-label="Remover bloco"
+                            >
+                              <svg
+                                class="w-3.5 h-3.5"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              >
+                                <polyline points="3 6 5 6 21 6"></polyline>
+                                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                                <path d="M10 11v6"></path>
+                                <path d="M14 11v6"></path>
+                              </svg>
+                            </button>
+                          </div>
+                        </div>
+
+                        <!-- Campos de edição do bloco -->
+                        @switch (block.type) {
+                          @case ('text') {
+                            <textarea
+                              class="block-item__textarea"
+                              rows="3"
+                              placeholder="Escreva seu parágrafo aqui..."
+                              [value]="block.content"
+                              (input)="
+                                updateBlock(emailIndex, block.id, {
+                                  content: $any($event.target).value,
+                                })
+                              "
+                            ></textarea>
+                          }
+
+                          @case ('banner') {
+                            <div class="block-item__fields">
+                              <input
+                                type="url"
+                                class="block-item__input"
+                                placeholder="URL da imagem (ex: https://...)"
+                                [value]="block.url || ''"
+                                (input)="
+                                  updateBlock(emailIndex, block.id, {
+                                    url: $any($event.target).value,
+                                  })
+                                "
+                              />
+                              <input
+                                type="text"
+                                class="block-item__input"
+                                placeholder="Texto alternativo (alt text)"
+                                [value]="block.content"
+                                (input)="
+                                  updateBlock(emailIndex, block.id, {
+                                    content: $any($event.target).value,
+                                  })
+                                "
+                              />
+                            </div>
+                          }
+
+                          @case ('button') {
+                            <div class="block-item__fields block-item__fields--row">
+                              <input
+                                type="text"
+                                class="block-item__input"
+                                placeholder="Texto do botão"
+                                [value]="block.content"
+                                (input)="
+                                  updateBlock(emailIndex, block.id, {
+                                    content: $any($event.target).value,
+                                  })
+                                "
+                              />
+                              <input
+                                type="color"
+                                class="block-item__color"
+                                [value]="block.color || '#9061F9'"
+                                (input)="
+                                  updateBlock(emailIndex, block.id, {
+                                    color: $any($event.target).value,
+                                  })
+                                "
+                                title="Cor do botão"
+                                aria-label="Cor do botão"
+                              />
+                            </div>
+                          }
+
+                          @case ('divider') {
+                            <p class="block-item__divider-hint">Linha divisória horizontal</p>
+                          }
+                        }
+                      </div>
+                    }
+                  </div>
+                </div>
+              }
             </div>
-          }          
+          }
         </div>
       }
 
@@ -92,61 +434,200 @@
 
     <!-- preview da caixa de entrada -->
     <div class="tool-preview-column">
-      <app-device-preview label="Caixa de entrada mobile" app="email" >
+      <app-device-preview app="email" [showDesktopToggle]="true" [(deviceMode)]="deviceMode">
+        <div
+          previewControls
+          class="device-preview__controls"
+          role="tablist"
+          aria-label="Modo de visualização"
+        >
+          <button
+            type="button"
+            role="tab"
+            class="device-preview__toggle"
+            [class.device-preview__toggle--active]="viewMode() === 'inbox'"
+            [attr.aria-selected]="viewMode() === 'inbox'"
+            (click)="viewMode.set('inbox')"
+          >
+            Caixa de entrada
+          </button>
 
-        <div class="inbox">
-          <!-- barra de pesquisa gmail -->
-          <div class="inbox__search-bar" aria-hidden="true">
-            <svg
-              class="inbox__menu-icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-            >
-              <line x1="3" y1="6" x2="21" y2="6" />
-              <line x1="3" y1="12" x2="21" y2="12" />
-              <line x1="3" y1="18" x2="21" y2="18" />
-            </svg>
-            <span class="inbox__search-text">Pesquisar no e-mail</span>
-            <span class="inbox__user-avatar">WT</span>
-          </div>
+          <button
+            type="button"
+            role="tab"
+            class="device-preview__toggle"
+            [class.device-preview__toggle--active]="viewMode() === 'opened'"
+            [attr.aria-selected]="viewMode() === 'opened'"
+            (click)="viewMode.set('opened')"
+          >
+            E-mail aberto
+          </button>
+        </div>
 
-          <span class="inbox__section-label">CAIXA DE ENTRADA</span>
+        @if (viewMode() === 'inbox') {
+          <div class="inbox" [class.inbox--desktop]="deviceMode() === 'desktop'">
+            <!-- barra de pesquisa gmail -->
+            <div class="inbox__search-bar" aria-hidden="true">
+              <svg
+                class="inbox__menu-icon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              >
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+              <span class="inbox__search-text">Pesquisar no e-mail</span>
+              <span class="inbox__user-avatar">WT</span>
+            </div>
 
-          <div class="inbox__list">
-            @for (email of formattedEmails(); track $index) {
-              <div class="inbox__item">
-                <div class="inbox__sender-avatar" aria-hidden="true">WT</div>
+            <span class="inbox__section-label">CAIXA DE ENTRADA</span>
 
-                <div class="inbox__content">
-                  <div class="inbox__row">
-                    <span class="inbox__sender">
-                      {{ email.nameEmpresa || 'Writer Toolbox'}}
-                    </span>
-                    <span class="inbox__time">09:01</span>
+            <div class="inbox__list">
+              @for (email of formattedEmails(); track $index) {
+                <button
+                  type="button"
+                  class="inbox__item"
+                  (click)="openEmail($index)"
+                  [attr.aria-label]="'Abrir e-mail versão ' + getVersionLabel($index)"
+                >
+                  <div class="inbox__sender-avatar" aria-hidden="true">WT</div>
+
+                  <div class="inbox__content">
+                    <div class="inbox__row">
+                      <span class="inbox__sender">
+                        {{ email.nameEmpresa || 'Writer Toolbox' }}
+                      </span>
+                      <span class="inbox__time">09:01</span>
+                    </div>
+
+                    <div class="inbox__text-group">
+                      <p
+                        class="inbox__subject"
+                        [innerHTML]="email.headerHtml || 'Seu assunto aparecerá aqui'"
+                      ></p>
+
+                      <span class="inbox__separator" aria-hidden="true">—</span>
+
+                      <p
+                        class="inbox__preheader"
+                        [innerHTML]="
+                          email.preHeaderHtml ||
+                          'O pré-header complementa o assunto na caixa de entrada.'
+                        "
+                      ></p>
+                    </div>
                   </div>
-                  
-                  <p 
-                    class="inbox__subject" 
-                    [innerHTML]="email.headerText || 'Seu assunto aparecerá aqui'"
-                  >
-                  </p>
-                  
-                  <p 
-                    class="inbox__preheader" 
-                    [innerHTML]="email.preHeaderHtml || 'O pré-header complementa o assunto na caixa de entrada.'"
-                  >
-                  </p>
+                </button>
+              }
+            </div>
+          </div>
+        } @else {
+          @let opened = currentOpenedEmail();
 
+          <div class="opened-email" [class.opened-email--desktop]="deviceMode() === 'desktop'">
+            <!-- Barra superior: voltar para inbox + seletor A | B (se houver 2 versões) -->
+            <div class="opened-email__topbar">
+              <button type="button" class="opened-email__back" (click)="viewMode.set('inbox')">
+                ← Voltar para a caixa de entrada
+              </button>
+
+              @if (emails().length > 1) {
+                <div class="device-preview__controls" role="group" aria-label="Versão do teste A/B">
+                  <button
+                    type="button"
+                    class="device-preview__toggle"
+                    [class.device-preview__toggle--active]="activeVersion() === 0"
+                    [attr.aria-pressed]="activeVersion() === 0"
+                    (click)="activeVersion.set(0)"
+                  >
+                    Versão A
+                  </button>
+                  <button
+                    type="button"
+                    class="device-preview__toggle"
+                    [class.device-preview__toggle--active]="activeVersion() === 1"
+                    [attr.aria-pressed]="activeVersion() === 1"
+                    (click)="activeVersion.set(1)"
+                  >
+                    Versão B
+                  </button>
+                </div>
+              }
+            </div>
+
+            <!-- cabeçalho email aberto -->
+            <div class="opened-email__header">
+              <h2 class="opened-email__subject">
+                {{ opened.headerText || 'Seu assunto aparecerá aqui' }}
+              </h2>
+
+              <div class="opened-email__sender-row">
+                <div class="inbox__sender-avatar" aria-hidden="true">WT</div>
+                <div class="opened-email__sender-info">
+                  <span class="opened-email__sender-name">
+                    {{ opened.nameEmpresa || 'Writer Toolbox' }}
+                  </span>
+                  <span class="opened-email__meta">para mim • 09:01</span>
                 </div>
               </div>
-            }
+            </div>
+
+            <!--corpo email-->
+            <div class="opened-email__body">
+              @for (block of opened.blocks; track block.id) {
+                @switch (block.type) {
+                  @case ('banner') {
+                    <div class="opened-email__banner">
+                      @if (block.url) {
+                        <img [src]="block.url" [alt]="block.content || 'Banner do e-mail'" />
+                      } @else {
+                        <div class="opened-email__banner-placeholder">
+                          <span class="opened-email__banner-title">Novidades da semana</span>
+                          <span class="opened-email__banner-subtitle">
+                            Dicas práticas de UX Writing para elevar sua comunicação
+                          </span>
+                        </div>
+                      }
+                    </div>
+                  }
+
+                  @case ('text') {
+                    <p
+                      class="opened-email__text"
+                      [class.opened-email__text--center]="block.align === 'center'"
+                    >
+                      {{ block.content }}
+                    </p>
+                  }
+
+                  @case ('button') {
+                    <div
+                      class="opened-email__button-wrap"
+                      [class.opened-email__button-wrap--center]="block.align !== 'left'"
+                    >
+                      <span
+                        class="opened-email__button"
+                        [style.background-color]="block.color || '#9061F9'"
+                      >
+                        {{ block.content || 'Botão CTA' }}
+                      </span>
+                    </div>
+                  }
+
+                  @case ('divider') {
+                    <hr class="opened-email__divider" />
+                  }
+                }
+              }
+            </div>
           </div>
-        </div>
+        }
       </app-device-preview>
     </div>
   </div>
