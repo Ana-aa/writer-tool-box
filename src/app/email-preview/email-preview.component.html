@@ -130,12 +130,16 @@
                     <span class="inbox__time">09:01</span>
                   </div>
                   
-                  <p class="inbox__subject" [innerHTML]="formatText(email.headerText)">
-                    {{ email.headerHtml || 'Seu assunto aparecerá aqui'}}
+                  <p 
+                    class="inbox__subject" 
+                    [innerHTML]="email.headerText || 'Seu assunto aparecerá aqui'"
+                  >
                   </p>
                   
-                  <p class="inbox__preheader">
-                    {{ email.preHeaderHtml || 'O pré-header complementa o assunto na caixa de entrada.'}}
+                  <p 
+                    class="inbox__preheader" 
+                    [innerHTML]="email.preHeaderHtml || 'O pré-header complementa o assunto na caixa de entrada.'"
+                  >
                   </p>
 
                 </div>
