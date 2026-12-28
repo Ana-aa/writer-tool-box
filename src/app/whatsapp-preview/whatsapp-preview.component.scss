@@ -96,6 +96,11 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+
+    img {
+      width: 35px;
+      height: auto;
+    }
   }
 
   &__profile {

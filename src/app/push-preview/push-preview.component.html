@@ -1,6 +1,6 @@
 <section class="push-page">
   <div class="push-page__header">
-    <h1 class="push-page__title">Preview de push</h1>
+    <h1 class="push-page__title">Push</h1>
     <p class="push-page__subtitle">
       Visualize como título e mensagem aparecem na tela de bloqueio.
     </p>
@@ -26,13 +26,24 @@
 
         @if (showWarning()) {
           <div class="preview-tip" role="note">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
               <circle cx="12" cy="12" r="10"></circle>
               <line x1="12" y1="8" x2="12" y2="12"></line>
               <line x1="12" y1="16" x2="12.01" y2="16"></line>
             </svg>
             <span>
-              Notificações recolhidas costumam truncar textos longos. Clique na seta do card para visualizar expandido.
+              Notificações recolhidas costumam truncar textos longos. Clique na seta do card para
+              visualizar expandido.
             </span>
           </div>
         }
@@ -46,7 +57,17 @@
             [disabled]="!title() && !body()"
             (click)="copyPush()"
           >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
               <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
               <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
             </svg>
@@ -68,8 +89,10 @@
           <div class="push-card" [class.push-card--expanded]="isExpanded()">
             <div class="push-card__top">
               <div class="push-card__meta">
-                <span class="push-card__app-icon" aria-hidden="true">WT</span>
-                <span class="push-card__app-name">Writer Toolbox · agora</span>
+                <span class="push-card__app-icon" aria-hidden="true"
+                  ><img src="../../assets/img/mayusculas.ico" alt="Logo mayusculas"
+                /></span>
+                <span class="push-card__app-name">mayusculas · agora</span>
               </div>
 
               <button
@@ -102,7 +125,8 @@
           </div>
 
           <p class="lockscreen__hint">
-            Notificações recolhidas exibem 1 linha de título e até 2 linhas de mensagem antes de truncar (...).
+            Notificações recolhidas exibem 1 linha de título e até 2 linhas de mensagem antes de
+            truncar (...).
           </p>
         </div>
       </app-device-preview>

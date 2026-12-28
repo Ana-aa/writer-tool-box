@@ -1,6 +1,6 @@
 <section class="email-page">
   <div class="email-page__header">
-    <h1 class="email-page__title">Preview de e-mail</h1>
+    <h1 class="email-page__title">E-mail</h1>
     <p class="email-page__subtitle">
       Visualize como remetente, assunto e pré-header disputam atenção na caixa de entrada.
     </p>
@@ -51,7 +51,7 @@
               <!-- por hora removendo o nome da empresa (não é necessário pra usuária)--
               <app-text-input
                 [label]="'Nome da empresa'"
-                [placeholder]="'Ex: Writer Toolbox'"
+                [placeholder]="'Ex: mayusculas'"
                 [value]="email.nameEmpresa"
                 (valueChange)="updateField($index, 'nameEmpresa', $event)"
                 [(limit)]="limitName"
@@ -481,7 +481,9 @@
                 <line x1="3" y1="18" x2="21" y2="18" />
               </svg>
               <span class="inbox__search-text">Pesquisar no e-mail</span>
-              <span class="inbox__user-avatar">WT</span>
+              <span class="inbox__user-avatar"
+                ><img src="../../assets/img/mayusculas.ico" alt="Logo mayusculas"
+              /></span>
             </div>
 
             <span class="inbox__section-label">CAIXA DE ENTRADA</span>
@@ -494,12 +496,14 @@
                   (click)="openEmail($index)"
                   [attr.aria-label]="'Abrir e-mail versão ' + getVersionLabel($index)"
                 >
-                  <div class="inbox__sender-avatar" aria-hidden="true">WT</div>
+                  <div class="inbox__sender-avatar" aria-hidden="true">
+                    <img src="../../assets/img/mayusculas.ico" alt="Logo mayusculas" />
+                  </div>
 
                   <div class="inbox__content">
                     <div class="inbox__row">
                       <span class="inbox__sender">
-                        {{ email.nameEmpresa || 'Writer Toolbox' }}
+                        {{ email.nameEmpresa || 'mayusculas' }}
                       </span>
                       <span class="inbox__time">09:01</span>
                     </div>
@@ -566,10 +570,12 @@
               </h2>
 
               <div class="opened-email__sender-row">
-                <div class="inbox__sender-avatar" aria-hidden="true">WT</div>
+                <div class="inbox__sender-avatar" aria-hidden="true">
+                  <img src="../../assets/img/mayusculas.ico" alt="Logo mayusculas" />
+                </div>
                 <div class="opened-email__sender-info">
                   <span class="opened-email__sender-name">
-                    {{ opened.nameEmpresa || 'Writer Toolbox' }}
+                    {{ opened.nameEmpresa || 'mayusculas' }}
                   </span>
                   <span class="opened-email__meta">para mim • 09:01</span>
                 </div>

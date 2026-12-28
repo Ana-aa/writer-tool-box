@@ -14,9 +14,9 @@ interface NavItem {
 })
 export class HeaderComponent {
   protected readonly navItems: readonly NavItem[] = [
-    { label: 'Contador de caracteres', route: '/count-caracter' },
-    { label: 'Preview de push', route: '/push-preview' },
-    { label: 'Preview de e-mail', route: '/email-preview' },
-    { label: 'Preview de WhatsApp', route: '/whatsapp-preview' },
+    { label: 'Contador', route: '/count-caracter' },
+    { label: 'Push', route: '/push-preview' },
+    { label: 'E-mail', route: '/email-preview' },
+    { label: 'WhatsApp', route: '/whatsapp-preview' },
   ];
 }

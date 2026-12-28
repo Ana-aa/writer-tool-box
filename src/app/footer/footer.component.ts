@@ -7,7 +7,7 @@ import { Component, signal } from '@angular/core';
   styleUrl: './footer.component.scss',
 })
 export class FooterComponent {
-  readonly email = 'toolboxwriter@gmail.com';
+  readonly email = 'mayusculastb@gmail.com';
   readonly copied = signal<boolean>(false);
 
   protected async copyEmail(): Promise<void> {

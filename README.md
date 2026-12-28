@@ -1,4 +1,4 @@
-# Writer Toolbox
+# mayusculas
 
 Ferramenta desenvolvida em Angular para auxiliar UX Writers e profissionais de CRM na criação e validação de conteúdos para diferentes canais de comunicação.
 
