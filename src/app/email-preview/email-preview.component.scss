@@ -235,6 +235,11 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+
+    img {
+      width: 30px;
+      height: auto;
+    }
   }
 
   &__section-label {
@@ -262,6 +267,11 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+
+    img {
+      width: 35px;
+      height: auto;
+    }
   }
 
   &__content {

@@ -1,6 +1,6 @@
 # Product Decisions
 
-Este documento registra as decisões de produto adotadas durante o desenvolvimento da Writer Toolbox.
+Este documento registra as decisões de produto adotadas durante o desenvolvimento da mayusculas.
 
 
 ## E-mail Preview
@@ -47,6 +47,6 @@ Os valores foram definidos com base em boas práticas de comunicação para camp
 
 ## Objetivo do projeto
 
-A Writer Toolbox não busca reproduzir exatamente cada cliente de e-mail ou aplicativo.
+A  mayusculas não busca reproduzir exatamente cada cliente de e-mail ou aplicativo.
 
 O objetivo é fornecer uma simulação útil para apoiar UX Writers e profissionais de CRM durante a escrita e revisão de conteúdos.
